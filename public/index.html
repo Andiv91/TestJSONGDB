@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online GDB JSON Builder</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero">
+        <p class="eyebrow">Online GDB</p>
+        <h1>Generador de ejercicios en JSON</h1>
+        <p class="lead">
+          Sube archivos de código, importa el enunciado desde un <code>.txt</code>
+          o escríbelo manualmente y exporta un JSON listo para Online GDB.
+        </p>
+      </section>
+
+      <section class="panel">
+        <form id="assignment-form" class="form-grid">
+          <label class="field">
+            <span>Archivos de código</span>
+            <input
+              id="codeFiles"
+              name="codeFiles"
+              type="file"
+              multiple
+              required
+              accept=".java,.py,.js,.c,.cpp"
+            />
+            <small>Se permiten varios archivos, pero todos deben ser del mismo lenguaje.</small>
+          </label>
+
+          <div class="summary-card">
+            <div class="summary-header">
+              <span>Archivos cargados</span>
+              <span id="language-badge" class="badge">Sin detectar</span>
+            </div>
+            <ul id="file-list" class="file-list">
+              <li>No hay archivos seleccionados.</li>
+            </ul>
+          </div>
+
+          <label class="field">
+            <span>Enunciado desde TXT (opcional)</span>
+            <input
+              id="assignmentTextFile"
+              name="assignmentTextFile"
+              type="file"
+              accept=".txt"
+            />
+            <small>El nombre del TXT sugerirá un título inicial, pero puedes editarlo.</small>
+          </label>
+
+          <label class="field">
+            <span>Título de salida</span>
+            <input
+              id="assignmentTitle"
+              name="assignmentTitle"
+              type="text"
+              placeholder="Untitled Assignment"
+            />
+            <small id="title-help">Este título tendrá prioridad al exportar el JSON.</small>
+          </label>
+
+          <label class="field">
+            <span>Enunciado</span>
+            <textarea
+              id="assignmentText"
+              name="assignmentText"
+              rows="12"
+              placeholder="Escribe aquí el enunciado del ejercicio o impórtalo desde un archivo TXT."
+            ></textarea>
+          </label>
+
+          <div id="message" class="message" role="status" aria-live="polite"></div>
+
+          <button id="submitButton" type="submit" class="primary-button">
+            Exportar JSON
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>

@@ -1,0 +1,23 @@
+{
+  "name": "onlinegdb-json-generator",
+  "version": "1.0.0",
+  "description": "Web app to generate Online GDB assignment JSON files.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "onlinegdb",
+    "express",
+    "json",
+    "education"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.0.0"
+  }
+}
