@@ -85,7 +85,7 @@ Los campos avanzados de evaluacion, testcases y configuracion del editor quedan 
 
 ## Pruebas
 
-Para ejecutar la suite de pruebas:
+Para ejecutar el archivo de pruebas:
 
 ```powershell
 npm test
