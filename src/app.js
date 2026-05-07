@@ -34,10 +34,12 @@ function createApp() {
         const textFile = req.files?.assignmentTextFile?.[0] || null;
         const assignmentText = req.body.assignmentText || "";
         const assignmentTitle = req.body.assignmentTitle || "";
+        const mainFileName = req.body.mainFileName || "";
         const payload = buildAssignmentPayload({
           codeFiles,
           assignmentText,
           assignmentTitle,
+          mainFileName,
           textFile,
         });
 

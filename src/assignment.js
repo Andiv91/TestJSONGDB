@@ -49,6 +49,27 @@ function normalizeCodeFiles(files) {
   return normalizedFiles;
 }
 
+function orderCodeFiles(files, mainFileName) {
+  const selectedMainFileName =
+    typeof mainFileName === "string" ? mainFileName.trim() : "";
+
+  if (!selectedMainFileName) {
+    return files;
+  }
+
+  const mainFileIndex = files.findIndex((file) => file.name === selectedMainFileName);
+
+  if (mainFileIndex === -1) {
+    throw new Error("La clase principal seleccionada no existe entre los archivos subidos.");
+  }
+
+  return [
+    files[mainFileIndex],
+    ...files.slice(0, mainFileIndex),
+    ...files.slice(mainFileIndex + 1),
+  ];
+}
+
 function resolveAssignmentTitle(textFile, assignmentTitle) {
   const trimmedTitle =
     typeof assignmentTitle === "string" ? assignmentTitle.trim() : "";
@@ -82,9 +103,10 @@ function buildAssignmentPayload({
   codeFiles,
   assignmentText,
   assignmentTitle,
+  mainFileName,
   textFile,
 }) {
-  const normalizedFiles = normalizeCodeFiles(codeFiles);
+  const normalizedFiles = orderCodeFiles(normalizeCodeFiles(codeFiles), mainFileName);
   const codeTemplate = normalizedFiles.map((file) => ({
     name: file.name,
     content: file.content,
@@ -133,6 +155,7 @@ module.exports = {
   detectLanguage,
   getExportFileName,
   normalizeCodeFiles,
+  orderCodeFiles,
   resolveAssignmentContent,
   resolveAssignmentTitle,
 };

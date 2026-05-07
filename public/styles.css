@@ -93,6 +93,7 @@ body {
 
 input[type="file"],
 input[type="text"],
+select,
 textarea {
   width: 100%;
   border: 1px solid var(--line);
@@ -103,11 +104,16 @@ textarea {
   background: var(--surface-strong);
 }
 
+select {
+  min-height: 54px;
+}
+
 input[type="text"] {
   min-height: 54px;
 }
 
 input[type="text"]:focus,
+select:focus,
 textarea:focus {
   border-color: rgba(19, 111, 99, 0.55);
   box-shadow: 0 0 0 4px rgba(19, 111, 99, 0.12);

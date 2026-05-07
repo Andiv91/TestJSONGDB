@@ -11,6 +11,8 @@ const codeFilesInput = document.getElementById("codeFiles");
 const assignmentTextFileInput = document.getElementById("assignmentTextFile");
 const assignmentTitleInput = document.getElementById("assignmentTitle");
 const assignmentTextArea = document.getElementById("assignmentText");
+const mainFileField = document.getElementById("main-file-field");
+const mainFileSelect = document.getElementById("mainFileName");
 const fileList = document.getElementById("file-list");
 const languageBadge = document.getElementById("language-badge");
 const titleHelp = document.getElementById("title-help");
@@ -42,7 +44,9 @@ function getDetectedLanguage(files) {
 
 function updateFileSummary() {
   const files = Array.from(codeFilesInput.files || []);
+  const previousMainFileName = mainFileSelect.value;
   fileList.innerHTML = "";
+  mainFileSelect.innerHTML = "";
 
   if (files.length === 0) {
     const emptyState = document.createElement("li");
@@ -50,6 +54,7 @@ function updateFileSummary() {
     fileList.appendChild(emptyState);
     languageBadge.textContent = "Sin detectar";
     languageBadge.dataset.state = "idle";
+    mainFileField.hidden = true;
     return;
   }
 
@@ -63,8 +68,26 @@ function updateFileSummary() {
   if (result.error) {
     languageBadge.textContent = "Inválido";
     languageBadge.dataset.state = "error";
+    mainFileField.hidden = true;
     showMessage(result.error, "error");
     return;
+  }
+
+  if (files.length > 1) {
+    files.forEach((file) => {
+      const option = document.createElement("option");
+      option.value = file.name;
+      option.textContent = file.name;
+      mainFileSelect.appendChild(option);
+    });
+
+    if (files.some((file) => file.name === previousMainFileName)) {
+      mainFileSelect.value = previousMainFileName;
+    }
+
+    mainFileField.hidden = false;
+  } else {
+    mainFileField.hidden = true;
   }
 
   languageBadge.textContent = result.language;

@@ -38,12 +38,14 @@ npm run dev
 ## Uso
 
 1. Sube uno o varios archivos de codigo.
-2. Opcionalmente importa un archivo `.txt` con el enunciado.
-3. Revisa o edita el campo `Titulo de salida`.
-4. Edita el enunciado si es necesario.
-5. Presiona `Exportar JSON`.
+2. Si subes varios archivos, selecciona cual sera la clase o archivo principal.
+3. Opcionalmente importa un archivo `.txt` con el enunciado.
+4. Revisa o edita el campo `Titulo de salida`.
+5. Edita el enunciado si es necesario.
+6. Presiona `Exportar JSON`.
 
 El nombre del `.txt` se usa como sugerencia inicial para el titulo, pero el valor escrito en `Titulo de salida` siempre tiene prioridad al exportar.
+Cuando hay varios archivos, el archivo marcado como principal queda primero dentro de `code_template`.
 
 ## Lenguajes soportados
 

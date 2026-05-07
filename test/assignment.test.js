@@ -7,6 +7,7 @@ const {
   detectLanguage,
   getExportFileName,
   normalizeCodeFiles,
+  orderCodeFiles,
   resolveAssignmentContent,
   resolveAssignmentTitle,
 } = require("../src/assignment");
@@ -58,6 +59,27 @@ test("normalizeCodeFiles rejects mixed languages", () => {
   );
 });
 
+test("orderCodeFiles moves selected main file to the first position", () => {
+  const files = [
+    { name: "Helper.java" },
+    { name: "Main.java" },
+    { name: "Utils.java" },
+  ];
+
+  assert.deepEqual(orderCodeFiles(files, "Main.java").map((file) => file.name), [
+    "Main.java",
+    "Helper.java",
+    "Utils.java",
+  ]);
+});
+
+test("orderCodeFiles rejects a main file that was not uploaded", () => {
+  assert.throws(
+    () => orderCodeFiles([{ name: "Main.java" }], "Missing.java"),
+    /principal seleccionada/i
+  );
+});
+
 test("resolveAssignmentTitle uses manual title before txt filename", () => {
   assert.equal(
     resolveAssignmentTitle(createFile("MiEjercicio.txt", "Texto"), "Titulo manual"),
@@ -86,6 +108,7 @@ test("buildAssignmentPayload matches Online GDB structure", () => {
     ],
     assignmentText: "Resuelve el ejercicio",
     assignmentTitle: "",
+    mainFileName: "Helper.java",
     textFile: createFile("Testtexto.txt", "Texto base"),
   });
 
@@ -96,13 +119,13 @@ test("buildAssignmentPayload matches Online GDB structure", () => {
   assert.equal(payload.assignment.eval_method, "manual");
   assert.deepEqual(JSON.parse(payload.assignment.code_template), [
     {
-      name: "Main.java",
-      content: "class Main { public static void main(String[] args) {} }",
+      name: "Helper.java",
+      content: "class Helper {}",
       readonly_ranges: [],
     },
     {
-      name: "Helper.java",
-      content: "class Helper {}",
+      name: "Main.java",
+      content: "class Main { public static void main(String[] args) {} }",
       readonly_ranges: [],
     },
   ]);
@@ -118,6 +141,7 @@ test("buildAssignmentPayload uses manual title when no txt is imported", () => {
     codeFiles: [createFile("main.py", "print('hello')")],
     assignmentText: "Resuelve el ejercicio",
     assignmentTitle: "Ejercicio manual",
+    mainFileName: "",
     textFile: null,
   });
 
